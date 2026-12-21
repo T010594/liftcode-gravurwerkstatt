@@ -1,12 +1,12 @@
 # Gravurwerkstatt · Wo ist Ben geblieben?
 
-**LiftCode · KI-Wissen 01 · Übungsstand 1.0**
+**LiftCode · KI-Wissen 01 · Übungsstand 1.0.1**
 
 Ein runder Anhänger für Mia, ein Herz für Ben. Die Vorschau stimmt, im Warenkorb steht zweimal Mia. Wo würdest du suchen?
 
 In dieser fiktiven Werkstatt lernst du, eine Fehlerbeschreibung, eine Vermutung und einen Test auseinanderzuhalten. Du brauchst einen Browser. Die Übung läuft ohne Installation, Anmeldung und Netzwerk. Du kannst sie mit oder ohne KI lösen. Es gibt keine echten Bestellungen.
 
-**[Gravurwerkstatt als ZIP herunterladen](https://github.com/T010594/liftcode-gravurwerkstatt/archive/refs/tags/v1.0.0.zip)** · [Fünf Prompts](PROMPTS.md) · [Arbeitsblatt](ARBEITSBLATT.md)
+**[Gravurwerkstatt als ZIP herunterladen](https://github.com/T010594/liftcode-gravurwerkstatt/archive/refs/tags/v1.0.1.zip)** · [Fünf Prompts](PROMPTS.md) · [Arbeitsblatt](ARBEITSBLATT.md)
 
 ## In einer Minute anfangen
 
@@ -45,3 +45,11 @@ Kann eine fehlerhafte Lösung alle sechs Tests bestehen? Probiere nach deinem ei
 Öffne erst nach deinem eigenen Versuch die [Auflösung mit Erklärung](loesung/README.md). Du kannst auch mit einer frischen Kopie neu anfangen. Es gibt keine versteckte Einstellung und keinen Server, den du neu starten musst.
 
 Alle Namen und Bestellungen in diesem Beispiel sind erfunden. Die Quelltexte enthalten keine Abhängigkeiten von fremden Diensten.
+
+## Darf ich das für meine eigenen Projekte verwenden?
+
+Ja, ausdrücklich sogar! Du darfst dieses Übungsprojekt herunterladen, verändern, weitergeben und für deine eigenen privaten oder kommerziellen Projekte verwenden.
+
+Für alle Dateien in diesem Repository gilt die [MIT-Lizenz](LICENSE). Dazu gehören auch der Code, die Prompts, das Arbeitsblatt und die Musterlösung. Wenn du das Projekt oder wesentliche Teile davon übernimmst, behalte den Copyright-Hinweis und den Lizenztext bei. Am einfachsten kopierst du dafür die Datei `LICENSE` mit.
+
+Wenn daraus etwas Spannendes entsteht, freue ich mich, davon zu erfahren!
