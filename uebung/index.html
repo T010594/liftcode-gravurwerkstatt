@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gravurwerkstatt · LiftCode Übung 01</title>
+  <link rel="stylesheet" href="shop.css">
+  <script defer src="warenkorb.js"></script>
+  <script defer src="tests.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="holz" gradientTransform="rotate(49 .5 .5)">
+        <stop stop-color="#b87b42"/><stop offset=".16" stop-color="#edcd9c"/>
+        <stop offset=".38" stop-color="#ebbc81"/><stop offset=".8" stop-color="#d79855"/>
+        <stop offset="1" stop-color="#e4b375"/>
+      </linearGradient>
+      <pattern id="maserung" width="100" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+        <path d="M0 0Q35 4 100 0 M0 6Q60 11 100 6 M0 10 Q35 5 100 10" stroke="#975e26" opacity=".38" fill="none" stroke-width=".5"/>
+      </pattern>
+      <linearGradient id="metall">
+        <stop stop-color="#4f4538"/><stop offset=".25" stop-color="white"/>
+        <stop offset=".6" stop-color="#7a6a55"/><stop offset=".9" stop-color="#eee"/>
+        <stop offset="1" stop-color="#453c2c"/>
+      </linearGradient>
+      <g id="ring" fill="none">
+        <circle cx="55" cy="24" r="20" stroke="#5f523e" stroke-width="5"/>
+        <circle cx="55" cy="24" r="20" stroke="url(#metall)" stroke-width="4"/>
+      </g>
+      <path id="herzform" d="M55 50 C17 14 -14 59 17 89 L52 121 Q55 124 58 121 L93 89 C124 59 93 14 55 50Z"/>
+      <circle id="rund" cx="55" cy="82" r="42"/>
+      <g id="Kreis">
+        <use href="#ring"/><use href="#rund" y="3" fill="#935328"/>
+        <use href="#rund" fill="url(#holz)"/><use href="#rund" fill="url(#maserung)"/>
+        <circle cx="55" cy="49" r="4" fill="#412b18"/>
+        <path d="M55 37V49" stroke="#554c41" stroke-width="5"/><path d="M55 37V49" stroke="#eee3d7" stroke-width="2"/>
+      </g>
+      <g id="Herz">
+        <use href="#ring"/><use href="#herzform" y="3" fill="#935328"/>
+        <use href="#herzform" fill="url(#holz)"/><use href="#herzform" fill="url(#maserung)"/>
+        <circle cx="55" cy="57" r="4" fill="#412b18"/>
+        <path d="M55 36V57" stroke="#554c41" stroke-width="5"/><path d="M55 36V57" stroke="#eee3d7" stroke-width="2"/>
+      </g>
+    </defs>
+  </svg>
+  <main>
+    <header>
+      <h1><svg viewBox="0 0 32 32" width="31" aria-hidden="true"><path d="M3 15L15 3H28V16L16 28Z"/><circle cx="22" cy="9" r="2"/><path d="M9 15l7 7M12 12l7 7"/></svg>Gravurwerkstatt</h1>
+      <span>LiftCode · Übung 01</span>
+    </header>
+    <div class="werkbank">
+      <section>
+        <h2>Deine Vorschau</h2>
+        <div class="paar">
+          <div class="produkt">
+            <div class="bild"><svg viewBox="0 0 110 130" aria-hidden="true"><use href="#Kreis"/></svg><output></output></div>
+            <select aria-label="Erste Form"><option>Kreis</option><option>Herz</option></select>
+            <input aria-label="Erste Gravur" maxlength="6" autocomplete="off">
+          </div>
+          <div class="produkt">
+            <div class="bild"><svg viewBox="0 0 110 130" aria-hidden="true"><use href="#Herz"/></svg><output></output></div>
+            <select aria-label="Zweite Form"><option>Herz</option><option>Kreis</option></select>
+            <input aria-label="Zweite Gravur" maxlength="6" autocomplete="off">
+          </div>
+        </div>
+        <div class="aktionen"><button id="tauschen">Reihenfolge tauschen</button><button id="reset">Zurücksetzen</button></div>
+      </section>
+      <section id="korb" aria-live="polite">
+        <h2>Warenkorb <small>2 Artikel</small></h2>
+        <div class="position"><svg viewBox="0 0 110 130" aria-hidden="true"><use href="#Kreis"/></svg><div><h3></h3>Gravur <b></b></div></div>
+        <div class="position"><svg viewBox="0 0 110 130" aria-hidden="true"><use href="#Herz"/></svg><div><h3></h3>Gravur <b></b></div></div>
+        <p>Hat jeder Anhänger den richtigen Namen?</p>
+      </section>
+    </div>
+    <footer><span id="hinweis"></span><button id="ausfuehren">Tests starten</button></footer>
+    <section id="ergebnis" hidden>
+      <h2 id="stand" role="status"></h2>
+      <table>
+        <thead><tr><th>Fall</th><th>Erwartet</th><th>Angezeigt</th></tr></thead>
+        <tbody id="faelle"></tbody>
+      </table>
+      <template id="testzeile"><tr><td></td><td></td><td></td></tr></template>
+    </section>
+    <noscript>Bitte aktiviere JavaScript in deinem Browser, um die Übung auszuprobieren.</noscript>
+  </main>
+</body>
+</html>

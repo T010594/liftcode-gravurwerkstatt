@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Und der dritte Anhänger? · LiftCode</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(760px,92%);color:#1a1915;background:#f5f2ea;font:17px/1.5 system-ui,sans-serif}
+article{padding:30px 0}
+h1{font-size:clamp(28px,5vw,39px);line-height:1.09;letter-spacing:-.055em;margin:20px 0}
+mark{font:600 13px monospace;background:#c6f043;padding:3px 6px}
+button{color:#faf8f3;background:#1a1915;border-radius:28px;border:none;padding:13px 20px;cursor:pointer;font:600 15px system-ui}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:16px 0 22px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #ccc9bc;vertical-align:top}
+th{font-size:14px;background:#e6e2d6}
+caption{text-align:left;font-weight:650;font-size:18px;margin:12px 0}
+th:last-child,td:last-child{width:21%;text-align:right}
+.gruen{color:#286128;font-weight:650}
+.rot{color:#9e371d;font-weight:650}
+details{margin-top:22px;border-top:1px solid #aaa99d;padding:15px 0}
+summary{cursor:pointer;font-weight:600}
+pre{font:14px/1.5 monospace;background:#1a1915;color:#fffcf6;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px}
+@media (max-width:570px){table{font-size:14px}td,th{padding:10px 4px}th:last-child,td:last-child{width:22%}}
+</style>
+</head>
+<body>
+<article>
+<mark>LiftCode · Zusatzversuch</mark>
+<h1>Und der dritte Anhänger?</h1>
+<p>Eine Version holt ab dem zweiten Anhänger immer den zweiten Namen. Die andere liest die Gravur des aktuellen Anhängers. Welche hält auch bei einem dritten Artikel stand?</p>
+<div aria-live="polite">
+<table>
+<caption id="titel"></caption>
+<thead><tr><th>Version</th><th>Letzter Testfall</th><th>Bestanden</th></tr></thead>
+<tbody id="vergleich"></tbody>
+</table>
+<p id="info"></p>
+</div>
+<button id="weiter" type="button">Lea als dritten Artikel testen</button>
+<details><summary>Die beiden Funktionen vergleichen</summary><pre id="quelle"></pre><p>Die erste Funktion ist ein bewusst gebautes Gegenbeispiel. Sie stammt aus keinem KI-Testlauf. Die zweite Funktion kommt direkt aus der Musterlösung. Die sechs ursprünglichen Fälle werden aus der Übung geladen. Der siebte wird nur in diesem Fenster ergänzt.</p></details>
+</article>
+<script src="warenkorb.js"></script>
+<script src="../uebung/tests.js"></script>
+<script>
+function scheinloesung(korb) {
+  return korb.map((teil, index) => ({
+    form: teil.form,
+    gravur: index === 0 ? korb[0].gravur : korb[1].gravur
+  }))
+}
+
+const siebter = ["Drei Anhänger", [["Kreis", "Mia"], ["Herz", "Ben"], ["Kreis", "Lea"]]]
+const el = id => document.getElementById(id)
+const vorher = faelle.length
+el("quelle").textContent = [scheinloesung,zeilenFuerKorb].join(String.fromCharCode(10,10))
+
+function zeigen() {
+  const extra = faelle.length > vorher
+  el("titel").textContent = extra ? "7. Fall · Kreis Mia, Herz Ben, Kreis Lea" : "Die sechs Fälle aus der Werkstatt"
+  el("vergleich").replaceChildren()
+  for (const [name,fn] of [["Ab Position 2 stets Name 2",scheinloesung],["Jeweils eigene Gravur",zeilenFuerKorb]]) {
+    const auswertung = pruefen(fn)
+    const bestanden = auswertung.filter(test=>test.ok).length
+    const zeile = el("vergleich").insertRow()
+    zeile.insertCell().textContent = name
+    zeile.insertCell().textContent = auswertung[auswertung.length-1].ist
+    const feld = zeile.insertCell()
+    feld.className = bestanden === auswertung.length ? "gruen" : "rot"
+    feld.textContent = bestanden + " von " + auswertung.length
+  }
+  el("info").textContent = extra ? "Bei der ersten Variante bekommt Lea den Namen von Ben. Erst dieser Fall unterscheidet die zwei Lösungen." : "Alle bisherigen Fälle haben höchstens zwei Anhänger. Für sie kommen beide Funktionen zum gleichen Ergebnis."
+  el("weiter").textContent = extra ? "Zurück zu den sechs Fällen" : "Lea als dritten Artikel testen"
+}
+el("weiter").onclick = () => {
+  if (faelle.length === vorher) faelle.push(siebter)
+  else faelle.pop()
+  zeigen()
+}
+zeigen()
+</script>
+</body></html>

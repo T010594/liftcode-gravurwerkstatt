@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wo ist Ben geblieben? · LiftCode KI-Wissen 01</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(710px,89%);background:#f5f2ea;color:#1a1915;font:17px/1.58 system-ui,sans-serif}
+header{margin:32px 0;border-bottom:1px solid #acaa9d;padding-bottom:24px}
+h1,h2{letter-spacing:-.047em;line-height:1.09}
+h1{font-size:clamp(38px,7vw,65px);margin:20px 0}
+h2{font-size:28px;margin:36px 0 16px}
+strong{font-size:18px}
+small{font:13px monospace}
+mark{background:#c6f043;padding:2px 6px}
+li{margin:8px 0}
+ol{padding-left:22px}
+a{color:inherit;text-underline-offset:3px}
+a.go,button{display:inline-block;background:#1a1915;color:#f5f2ea;border-radius:32px;padding:12px 19px;font:600 15px system-ui,sans-serif;cursor:pointer;border:none;text-decoration:none}
+button{color:#1a1915;background:#c6f043;font-size:14px;margin:0 0 18px}
+details{border-bottom:1px solid #acaa9d}
+summary{font-weight:620;cursor:pointer;padding:15px 0;letter-spacing:-.02em}
+pre{background:#272722;border-radius:8px;color:#faf8f3;padding:18px;font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px}
+textarea{width:100%;font:16px/1.5 system-ui,sans-serif;resize:vertical;padding:10px;border:1px solid #acaa9d;border-radius:4px;background:#fffefa}
+footer{padding:24px 0 50px;color:#635f55}
+code{font-size:.91em}
+</style>
+</head>
+<body>
+<header><strong>LiftCode</strong>　<small><mark>KI-WISSEN</mark>　ÜBUNG 01</small>
+<h1>Wo ist Ben geblieben?</h1>
+<p>Ein runder Anhänger für Mia. Ein Herz für Ben. In der Vorschau stimmt alles. Im Warenkorb steht zweimal Mia. Kannst du den Fehler eingrenzen?</p>
+<a class="go" href="uebung/index.html" target="_blank" rel="noopener">Gravurwerkstatt öffnen ↗</a></header>
+<h2>Erst beobachten, dann ändern</h2>
+<ol><li>Überlege, was passiert, wenn Ben zuerst kommt. Klicke auf <b>Reihenfolge tauschen</b>.</li>
+<li>Wähle <b>Zurücksetzen</b> und ändere nur die zweite Gravur. Achte auf Vorschau und Warenkorb.</li>
+<li>Starte die sechs Tests. Zwei bestehen schon jetzt. Kannst du erklären, weshalb?</li>
+<li>Kopiere den Ordner <code>uebung</code> in einen eigenen Arbeitsordner. Wenn du mit einem KI-Agenten übst, öffne nur diese Kopie und beschränke die Rechte zunächst auf Lesen. Prüfe, welche Werkzeuge freigegeben sind.</li>
+<li>Prüfe die Vermutung an der genannten Stelle. Ändere nur die nötige Zeile. Öffne <code>index.html</code> aus der geänderten Kopie. Lade sie nach jeder Änderung neu und starte dieselben Tests.</li></ol>
+<p><b>Mein Ziel für dich</b>　Du kannst die Ursache erklären und zeigen, warum alle sechs Fälle jetzt bestehen.</p>
+<h2>Fünf Prompts zum Ausprobieren</h2>
+<p>Für den direkten Vergleich gib allen Agenten nur Prompt 2 und jeweils eine frische Kopie. Die folgenden Aufgaben enthalten Hinweise zur Lösung.</p>
+<details open><summary>1. Chat · Ohne Dateien</summary><pre>Eine Kundin legt zuerst einen Kreis mit der Gravur Mia und dann ein Herz mit der Gravur Ben in den Warenkorb. In der Vorschau stimmen beide Namen. Im Warenkorb steht zweimal Mia.
+
+Welche Ursachen kommen infrage? Nenne mir einen Versuch, mit dem ich zwei deiner Vermutungen auseinanderhalten kann. Was lässt sich aus meiner Beschreibung noch nicht schließen?</pre><button type="button">Prompt kopieren</button></details>
+<details><summary>2. Im Projekt · Nur lesen</summary><pre>Untersuche nur die Dateien im Ordner uebung. Die Vorschau zeigt Kreis Mia und Herz Ben. Im Warenkorb steht zweimal Mia.
+
+Verfolge die Namen von der Eingabe bis zur Anzeige. Nenne Datei und Zeile der ersten falschen Zuordnung. Was erwartest du, wenn ich die Reihenfolge tausche? Begründe deine Antwort für Einsteiger in höchstens 90 Wörtern.
+
+Lies nur die Dateien. Ändere nichts, starte keine Tests und verwende keine externen Dienste. Trenne Beobachtung und Vorhersage.</pre><button type="button">Prompt kopieren</button></details>
+<details><summary>3. Chat · Mit Code</summary><pre>Hier sind die gespeicherten Artikel und die Funktion, die die Zeilen für den Warenkorb zusammenstellt.
+
+const korb = [
+  { form: "Kreis", gravur: "Mia" },
+  { form: "Herz", gravur: "Ben" }
+]
+
+function zeilenFuerKorb(korb) {
+  const zeilen = []
+  for (const teil of korb) {
+    zeilen.push({
+      form: teil.form,
+      gravur: korb[0].gravur
+    })
+  }
+  return zeilen
+}
+
+Zeig mir für jeden Durchlauf, woher Form und Name kommen. Welche Ausgabe erwartest du bei umgekehrter Reihenfolge? Erkläre mir, warum ein Test mit zwei gleichen Namen mich in die Irre führen kann. Kennzeichne, was du nur hergeleitet hast.</pre><button type="button">Prompt kopieren</button></details>
+<details><summary>4. Im Projekt · Korrigieren</summary><pre>Arbeite nur in meiner Übungskopie. Korrigiere ausschließlich die Ursache der falschen Gravur in warenkorb.js. Behalte die Zuordnung von Form und Name für jeden Artikel bei. Verändere weder Tests noch Beispieldaten.
+
+Zeige mir die geänderten Zeilen. Führe keine Befehle aus und installiere nichts. Ich prüfe die Änderung selbst im Browser.</pre><button type="button">Prompt kopieren</button></details>
+<details><summary>5. Zusatzaufgabe · Prüfung</summary><pre>Erfinde einen weiteren Warenkorb, der eine scheinbar erfolgreiche Korrektur entlarven kann. Verwende drei Anhänger. Gib für jede Position Form und Gravur an. Erkläre, welchen denkbaren Fehler dieser Test aufdeckt. Verändere keine Dateien.</pre><button type="button">Prompt kopieren</button></details>
+<h2>Deine Beobachtungen</h2>
+<label for="notizen">Was hast du vermutet, was ist passiert und wie erklärst du es?</label>
+<textarea id="notizen" rows="4" placeholder="Als ich die Reihenfolge getauscht habe, …"></textarea>
+<p>Der Text bleibt nur in diesem Fenster. Kopiere ihn, bevor du die Seite verlässt. Das Arbeitsblatt im Paket bietet dir eine ausführlichere Vorlage.</p>
+<details><summary>Auflösung und Zusatzaufgabe</summary>
+<p>Beim Zusammenstellen der Warenkorbzeilen holt sich das Programm die Form des aktuellen Anhängers und die Gravur des ersten. Ändere in deiner Kopie von <code>warenkorb.js</code> die Zeile 8.</p>
+<pre>−  gravur: korb[0].gravur
++  gravur: teil.gravur</pre>
+<p>Bei nur einem Anhänger und bei zwei identischen Namen fällt die falsche Zuordnung nicht auf. Genau diese beiden Prüfungen waren schon vorher grün. Lade die Seite nach dem Speichern neu. Jetzt sollten sechs von sechs Fällen bestehen.</p>
+<p>Was ist mit einem dritten Anhänger? <a href="loesung/gegenprobe.html" target="_blank" rel="noopener">Starte die Gegenprobe mit Lea.</a> Die zweite Fassung dieses Experiments ist die Musterlösung.</p>
+</details>
+<footer>LiftCode · Stand 1.0 · Lokales Beispiel mit erfundenen Daten. Es wird keine Bestellung ausgelöst.</footer>
+<script>
+for(const btn of document.querySelectorAll("button")){
+  btn.onclick=async()=>{
+    const pre=btn.previousElementSibling
+    try{
+      await navigator.clipboard.writeText(pre.textContent)
+      btn.textContent="Kopiert ✓"
+    }catch{
+      const r=document.createRange()
+      r.selectNodeContents(pre)
+      const s=window.getSelection()
+      s.removeAllRanges()
+      s.addRange(r)
+      btn.textContent="Text markiert · Jetzt kopieren"
+    }
+    setTimeout(()=>btn.textContent="Prompt kopieren",3400)
+  }
+}
+</script>
+</body>
+</html>
